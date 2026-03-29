@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* opening screen */
+#opening {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* main content */
+#content {
+  display: none;
+  padding: 30px;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+  <h1>Hai Kamu 🥺❤️</h1>
+  <p>Aku ada sesuatu buat kamu...</p>
+  <button onclick="openGift()">Klik ya 💌</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+  <h1>My Wish For You 💖</h1>
+
+  <p>
+    Semoga kamu selalu bahagia,  
+    selalu ketawa (walaupun kadang ngeselin 😤),  
+    dan semua hal baik datang ke kamu 💕
+  </p>
+
+  <img src="https://via.placeholder.com/220" alt="foto kamu">
+
+  <p>
+    Makasih ya udah jadi bagian hidup aku 🥺  
+    Jangan pergi ya… kecuali pergi makan bareng aku 😋🍜
+  </p>
+
+  <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    frameborder="0" allowfullscreen>
+  </iframe>
+
+  <h2>I Love You ❤️</h2>
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("content").style.display = "block";
+}
+
+/* generate floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 10 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
